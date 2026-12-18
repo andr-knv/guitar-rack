@@ -1,6 +1,13 @@
-//! Reusable, allocation-free DSP building blocks (filled in from stage 2 on).
+//! Reusable, allocation-free DSP building blocks.
 //!
-//! * `ring_buffer` — fixed-capacity circular delay line (Delay).
-//! * `convolver`   — uniformly-partitioned FFT convolver (Cabinet IR).
-//! * `limiter`     — look-ahead-free peak limiter with fast attack (Global FX).
-//! * `util`        — dB <-> gain, denormal flushing, etc.
+//! Every type here allocates only in its constructor / `prepare`-style method;
+//! per-sample methods are RT-safe (no allocation, no locks, no I/O).
+//!
+//! Denormals: nih-plug's process wrapper (VST3, CLAP *and* standalone) enables the CPU's
+//! flush-to-zero flag around `process()`, so decaying feedback paths don't stall the CPU.
+
+pub mod filters;
+pub mod ring_buffer;
+pub mod waveshaper;
+
+// Stage 3: `convolver` (partitioned FFT convolution). Stage 4: `limiter`.

@@ -17,4 +17,9 @@ cargo run --release --features standalone -- --backend wasapi \
 Features: `standalone`, `asio` (device listing only for now; needs ASIO SDK + LLVM),
 `rt-alloc-check` (panics on heap allocation inside `process()` in debug builds).
 
-Status: stage 1 — project skeleton; components are pass-through stubs.
+Status: stage 2 — Gain, Overdrive (tanh + ADAA), Delay with smoothed params and click-free
+per-slot bypass; temporary slider GUI. Cabinet IR and Global FX are still pass-through.
+
+```bash
+cargo test   # DSP checks + RT-safety test (counting allocator around Rack::process)
+```

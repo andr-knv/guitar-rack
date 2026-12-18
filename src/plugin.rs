@@ -6,7 +6,11 @@ use std::sync::Arc;
 use nih_plug::prelude::*;
 use nih_plug_egui::EguiState;
 
-use crate::{global_fx::GlobalFx, gui, rack::Rack};
+use crate::{
+    global_fx::GlobalFx,
+    gui,
+    rack::{Rack, RackParams},
+};
 
 pub struct GuitarRack {
     params: Arc<GuitarRackParams>,
@@ -19,14 +23,21 @@ pub struct GuitarRackParams {
     /// Editor window size, persisted with the host project.
     #[persist = "editor-state"]
     pub editor_state: Arc<EguiState>,
-    // Per-component parameter groups (#[nested]) are added in stage 2+.
+
+    /// Rack component parameters (nested without prefix: ids come from `RackParams`).
+    #[nested(group = "Rack")]
+    pub rack: Arc<RackParams>,
 }
 
 impl Default for GuitarRack {
     fn default() -> Self {
+        let rack_params = Arc::new(RackParams::default());
         Self {
-            params: Arc::new(GuitarRackParams { editor_state: gui::default_state() }),
-            rack: Rack::new_default(),
+            rack: Rack::new_default(&rack_params),
+            params: Arc::new(GuitarRackParams {
+                editor_state: gui::default_state(),
+                rack: rack_params,
+            }),
             global_fx: GlobalFx::default(),
         }
     }
