@@ -1,0 +1,3 @@
+# Bundle name mapping for `cargo xtask bundle`
+[guitar_rack]
+name = "Guitar Rack"
